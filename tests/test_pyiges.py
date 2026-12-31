@@ -1,5 +1,6 @@
 import functools
 import os
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -34,6 +35,15 @@ def adjust_depending_on_package_variant(test_func):
 @pytest.fixture(scope="module")
 def sample():
     return pyiges.read(examples.sample)
+
+
+def test_trailing_blank_lines(tmp_path, sample):
+    path = tmp_path / "trailing.igs"
+    path.write_bytes(Path(examples.sample).read_bytes().rstrip(b"\r\n") + b"\n\n\n")
+
+    result = pyiges.read(str(path))
+    assert result.desc == sample.desc
+    assert len(result.points()) == 4
 
 
 @pytest.fixture(scope="module")

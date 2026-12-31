@@ -264,8 +264,7 @@ class Iges:
             pointer_dict = {}
             entities_to_discard = []
 
-            # for line in tqdm(f.readlines(), desc='Reading file'):
-            for line_no, line in enumerate(f.readlines(), start=1):
+            for line_no, line in enumerate(f, start=1):
                 data = line[:80]
                 id_code = line[72]
 
@@ -391,7 +390,7 @@ class Iges:
                             entities_to_discard.append(this_entity)
 
                 elif id_code == "T":  # Terminate
-                    pass
+                    break
 
         for e in entities_to_discard:
             try:
